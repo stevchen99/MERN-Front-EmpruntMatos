@@ -3,7 +3,7 @@ import { getMaterials, createMaterial, deleteMaterial } from '../services/api';
 
 const MaterialManager = () => {
   const [materials, setMaterials] = useState([]);
-  const [form, setForm] = useState({ libelle: '', kaution: 0 });
+  const [form, setForm] = useState({ libelle: '', kaution: '' });
 
   const load = async () => {
     const res = await getMaterials();
@@ -15,7 +15,7 @@ const MaterialManager = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     await createMaterial(form);
-    setForm({ libelle: '', kaution: 0 });
+    setForm({ libelle: '', kaution: '' });
     load();
   };
 
@@ -24,7 +24,7 @@ const MaterialManager = () => {
       <h2 className="text-2xl font-bold mb-4">Stock Matériel</h2>
       <form onSubmit={handleSubmit} className="flex gap-2 mb-6 bg-white p-4 rounded shadow">
         <input placeholder="Libellé" className="border p-2 flex-1" value={form.libelle} onChange={e => setForm({...form, libelle: e.target.value})} required />
-        <input type="number" placeholder="Caution" className="border p-2 w-24" value={form.kaution} onChange={e => setForm({...form, kaution: e.target.value})} required />
+        <input type="number" min="0" placeholder="Caution" className="border p-2 w-24" value={form.kaution} onChange={e => setForm({...form, kaution: e.target.value})} required />
         <button className="bg-green-600 text-white px-6 py-2 rounded">Enregistrer</button>
       </form>
 
