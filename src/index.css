@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  background-color: #f8fafc; /* Un gris très léger pour le fond */
+  color: #1e293b; /* Un bleu-noir très foncé pour le texte par défaut */
+}
